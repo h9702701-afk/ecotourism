@@ -1,7 +1,27 @@
-EcoTourism Mongolia — Digital Marketing project demo
+EcoTourism V3 — Weekend club
+==============================
+1. ZIP-ийг задлаад VS Code → File → Open Folder → index.html байгаа хавтсыг нээнэ.
+2. index.html → Open with Live Server.
+3. GitHub-ийн өмнөх ecotourism repository-д index.html, style.css, app.js, config.js, photos/ файлуудаа хуучин нэрээр нь шинэчилж Commit changes дарна. ZIP-ийг өөрийг нь бүү оруул. Нийтийн URL болон QR хэвээр байна.
 
-VS Code: Open Folder -> EcoTourism -> index.html (browser or Live Server).
-Publish: https://app.netlify.com/drop -> drag this folder (or ZIP) -> copy public URL.
-After publishing: use the site's “Линк / QR хуваалцах” button to obtain a QR for the live URL. QR image uses QR Server; copy link works without that service.
+ОФЛАЙН ТУРШИЛТ
+- Хөгжим нь YouTube/Spotify-ийн хайлтыг нээдэг. Дууны файл хуулж байршуулдаггүй.
+- Эвент, багийн урилга, санамсаргүй аяллын санаа, хувийн зургийн цомог ажиллана.
+- Зурагтай хүсэлт зөвхөн тухайн браузерт хадгалагдана. Шалгагч цэс байхгүй, 0 EP. Өмнөх V2 оноо автоматаар шилжихгүй. Офлайн хүсэлт сервер рүү шилжихгүй; холбосны дараа шинээр хүсэлт үүсгэнэ.
+- Нэгдсэн аялагчдын сошиал, бодит байгууллагын шагнал, GPS баталгаа одоогоор байхгүй.
 
-This is a static demo. All visitor activity is stored in their own browser using localStorage. No shared database, actual verification, real coupons, live travel pricing, or partner integrations. The hero photo was supplied by the user and is included locally (confirm permission before public publication). Destination photographs load from Wikimedia Commons over the internet; attribution and source links are provided on each card. They are not bundled because external downloads were unavailable in the authoring environment. No user data is sent to a backend. QR URL is sent to the third-party QR service only when the sharing dialog is opened.
+ОНЛАЙН БАТАЛГААЖУУЛАЛТ (Supabase)
+- Шинэ Supabase project үүсгэж, SQL Editor дээр backend.sql-ийг нэг удаа ажиллуул. V2 өгөгдлийн сан байгаа бол энэ SQL-ийг шууд дээрээс нь бүү ажиллуул; тусдаа шинэ төсөл эсвэл migration хэрэгтэй.
+- config.js дотор project URL, publishable (эсвэл anon) key оруул. Secret / service-role key-г GitHub-д хэзээ ч оруулахгүй.
+- Authentication → URL Configuration дээр өөрийн GitHub Pages URL-г Site URL болгон тохируул. Email/password нэвтрэхийг идэвхжүүл. Email баталгаажуулалттай байлгах нь зөв.
+- Сайтаар хоёр тусдаа хаяг бүртгүүл. Нэг нь аялагч, нөгөө нь шалгагч. Шалгагчийн имэйлийг backend.sql-ийн хамгийн доорх жишээнд орлуулж, тэр INSERT командыг тусад нь SQL Editor дээр ажиллуул.
+- Шинэ config.js-ийг GitHub-д шинэчилж оруул.
+- Аялагч нэвтэрч даалгавар сонгоно. Код 24 цаг хүчинтэй. Кодыг хоёр зурагт харагдахаар бичиж байрлуул. Байршил, тоо/жин, тайлбар, шаардлагын жагсаалт бөглөнө. Хүсэлт pending төлөвтэй; 0 EP.
+- Шалгагч өөр хаягаар нэвтэрч, зураг ба код, хэмжээ, байршил, тайлбарыг нягтлаад зөвшөөрөх эсвэл буцаана. Өөрийн хүсэлтийг өөрөө батлах боломжгүй. Нэг хүсэлтийг дахин батлах боломжгүй. Оноог серверийн ledger бүртгэнэ.
+- Нэг даалгаврыг нэг удаа батална. Жин нь тухайн даалгаврын доод хэмжээгээр тооцогдоно. Ижил шахагдсан зураг дахин ашиглахыг сервер шалгана. Зургийн бодит агуулга, код, жин, цаг хугацааг автоматаар танихгүй; админ хүний хяналт шаардлагатай. Зургийг өөрчлөх замаар давхардлыг тойрох боломжтой тул админ нягтална.
+- Зураг нь хувийн мэдээлэл тул нүүр, баримтын нэр/данс гэх мэт мэдээллийг оруулахгүй. Нийтэд зураг дэлгэхгүй.
+- SQL болон онлайн ажиллагааг бодит Supabase төсөл дээр туршиж баталгаажуулаагүй. Энэ бол сургалтын төсөл, бодит шагнал олгохгүй.
+
+V4 — Монгол аяллын радио
+8 ангилал, Spotify-ийн поп/хип хоп/alternative 100 дуу тус бүртэй цуглуулгууд (давхцаж болно), нэмэлт Монгол дууны цуглуулга, албан ёсны YouTube клип. Дууны файлыг хостлохгүй. Зарим тоглуулагч 30 секундын preview, нэвтрэх эсвэл бүс нутгийн хязгаарлалттай. Live Server эсвэл GitHub Pages дээр туршина. Хэрэглэгчийн оруулсан холбоос зөвхөн тухайн браузерт хадгалагдана. V3-ийн backend.sql, config.js болон онооны шалгалт өөрчлөгдөөгүй.
+Sources: https://open.spotify.com/playlist/3CdYZdrHIJcTGK0ooV3ygU ; https://open.spotify.com/playlist/3nSckhFEBgoCp1A5ECkR0C ; https://open.spotify.com/playlist/4NrJCQ3jxOl1fhMj0F9p2G ; https://www.youtube.com/watch?v=CwmX5Hzkd9Q ; https://www.youtube.com/watch?v=orr820PKzXg
